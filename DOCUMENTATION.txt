@@ -1,0 +1,110 @@
+/*
+Project Title    : Arbitrary Precision Calculator (APC).
+Author           : A. Bharath Simha Reddy.
+Reg. No          : 25017_142.
+Date             : 30-10-2025.
+Description:
+This project implements basic arithmetic operations (Addition, Subtraction, Multiplication, and Division)
+on very large numbers that cannot be handled by standard C data types like int or long long.
+The numbers are represented using Doubly Linked Lists (DLL), where each node stores a single digit.
+This allows handling of numbers of arbitrary length efficiently.
+
+The program is executed using command-line arguments.
+The user provides two large numbers and the desired operation (add, sub, mul, div) as command-line inputs.
+
+Example:
+    ./apc 12345678901234567890 98765432109876543210 add
+
+This will perform addition of the two large numbers and display the result.
+
+MODULES:
+
+1. addition.c
+   Function Name   : addition
+   Prototype       : int addition(Dlist **head1, Dlist **tail1, Dlist **head2, Dlist **tail2, Dlist **headR, Dlist **tailR);
+   Description     : Performs addition of two large numbers represented as doubly linked lists and stores the result.
+
+2. subtraction.c
+   Function Name   : subtraction
+   Prototype       : int subtraction(Dlist **head1, Dlist **tail1, Dlist **head2, Dlist **tail2, Dlist **headR, Dlist **tailR);
+   Description     : Performs subtraction between two large numbers, handling borrow conditions and sign management.
+
+3. multiplication.c
+   Function Name   : multiplication
+   Prototype       : int multiplication(Dlist **head1, Dlist **tail1, Dlist **head2, Dlist **tail2, Dlist **headR, Dlist **tailR);
+   Description     : Multiplies two large numbers using manual digit-by-digit multiplication logic and accumulates partial results.
+
+4. division.c
+   Function Name   : division
+   Prototype       : int division(Dlist **head1, Dlist **tail1, Dlist **head2, Dlist **tail2, Dlist **headR, Dlist **tailR);
+   Description     : Performs division of large numbers by repeatedly subtracting the divisor and counting the quotient digits.
+
+5. compare_list.c
+   Function Name   : compare_list
+   Prototype       : int compare_list(Dlist **head1, Dlist **tail1, Dlist **head2, Dlist **tail2);
+   Description     : Compares two large numbers represented as linked lists and returns whether the first is greater, smaller, or equal.
+
+6. free_list.c
+   Function Name   : free_list
+   Prototype       : void free_list(Dlist **head, Dlist **tail);
+   Description     : Frees all dynamically allocated nodes of a doubly linked list to prevent memory leaks.
+
+7. insert.c
+   Functions       : insert_at_first(), insert_at_last()
+   Description     : Helper functions to insert digits at the beginning or end of a doubly linked list.
+
+8. display.c
+   Function Name   : display
+   Prototype       : void display(Dlist *head);
+   Description     : Displays the number stored in a doubly linked list from most significant to least significant digit.
+
+DATA STRUCTURE USED:
+Doubly Linked List (DLL)
+Each node contains:
+    data : stores one digit (0–9)
+    prev : pointer to previous node
+    next : pointer to next node
+
+COMMAND-LINE INPUT FORMAT:
+    ./apc <number1> <number2> <operation>
+Where,
+    <number1>  : First large number
+    <number2>  : Second large number
+    <operation>: One of add, sub, mul, div
+
+EXAMPLES:
+    ./apc 123456 789 add
+    ./apc 98765 123 sub
+    ./apc 123 456 mul
+    ./apc 1000 25 div
+
+ADVANTAGES:
+1. Handles numbers of arbitrary length (beyond built-in C data type limits)
+2. Efficient digit-level arithmetic using doubly linked lists
+3. Modular implementation for easy debugging and maintenance
+4. Supports command-line execution with flexible operation selection
+5. Reusable as a base for Big Integer arithmetic libraries
+
+FILES:
+main.c           – Controls the program flow and parses command-line arguments
+addition.c       – Performs addition
+subtraction.c    – Performs subtraction
+multiplication.c – Performs multiplication
+division.c       – Performs division
+compare_list.c   – Compares two linked lists numerically
+free_list.c      – Frees dynamically allocated memory
+display.c        – Prints the linked list representation
+insert.c         – Contains helper functions for node insertion
+apc.h            – Header file containing structure definitions, macros, and function prototypes
+
+COMPILATION COMMAND:
+gcc main.c addition.c subtraction.c multiplication.c division.c compare_list.c insert.c display.c free_list.c -o apc
+
+EXECUTION EXAMPLE:
+./apc 12345 + 6789
+
+NOTE:
+This project demonstrates understanding of dynamic memory management, pointer manipulation, modular programming,
+command-line handling, and data structures in C. It highlights how arithmetic operations can be implemented manually
+without relying on the limitations of built-in data types.
+*/
